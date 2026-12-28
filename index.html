@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Номера заброшенных ТЦ и компаний</title>
+<meta name="claude:search" content="Телефонный справочник заброшенных торговых центров и закрытых компаний. Номера можно искать и фильтровать по типу. Оформлен как старая телефонная книга.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e8dc8f;--ink:#1c2321;--mut:#55564a;--line:#1c2321;--field:#f6efc4;--accent:#9b2d20;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1d2220;--ink:#ece3a6;--mut:#a8a580;--line:#8a8660;--field:#282e2b;--accent:#ef8a70}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d2220;--ink:#ece3a6;--mut:#a8a580;--line:#8a8660;--field:#282e2b;--accent:#ef8a70}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'PT Serif',Georgia,serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1{font:700 clamp(30px,8vw,48px)/1.1 Oswald,Impact,sans-serif;margin:0 0 8px;border-bottom:6px double var(--line);padding-bottom:12px}
+h2{font:500 22px Oswald,sans-serif;margin:32px 0 8px}
+input,select,button{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);padding:10px;width:100%}
+button{cursor:pointer;width:auto}
+form{display:grid;gap:8px}
+form button{background:var(--ink);color:var(--bg);width:100%}
+.tools{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:16px}
+ul{list-style:none;padding:0;margin:8px 0}
+li{border-bottom:1px dotted var(--line);padding:12px 0}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+img{max-width:100%;display:block;margin-bottom:8px;border:1px solid var(--line)}
+a{color:var(--accent);font:700 18px Oswald,sans-serif;text-decoration:none;border:2px solid var(--accent);padding:8px 12px}
+.row{align-items:center;margin-top:8px}
+small{color:var(--mut);display:block}
+li button{padding:2px 8px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Номера заброшенных ТЦ и компаний</h1>
+<p>Справочник телефонов мест, которые закрылись. Старый номер могли передать другому человеку, поэтому не беспокойте звонками тех, кто просит не звонить.</p>
+<p><a href="https://t.me/Predlozka_zabroshennih_tc_bot?start=add" target="_blank" rel="noopener">Предложить ТЦ</a></p>
+<div class="tools">
+<input id="q" type="search" placeholder="Название, город, номер" aria-label="Поиск">
+<select id="f" aria-label="Тип"><option value="">Все</option><option>ТЦ</option><option>Компания</option></select>
+</div>
+<ul id="list" aria-live="polite"></ul>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// n: название, t: 'ТЦ' или 'Компания', c: город, p: телефон, s: заметка
+let items=[];
+let loaded=false;
+function el(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
+function draw(){
+  const q=$('q').value.toLowerCase(),f=$('f').value,list=$('list');
+  list.textContent='';
+  const found=items.filter(i=>(!f||i.t===f)&&[i.n,i.c,i.p.join(' '),i.s].join(' ').toLowerCase().includes(q));
+  if(!found.length){list.append(el('li',items.length?'Ничего не найдено. Измените запрос.':'В справочнике пока нет номеров.'));return}
+  found.forEach(i=>{
+    const li=el('li');
+    if(i.img){const m=el('img');m.src=i.img;m.alt='Фото: '+i.n;li.append(m)}
+    li.append(el('b',i.n),el('small',i.t+', '+i.c));
+    i.p.forEach(([num,label])=>{
+      const row=el('div'),a=el('a','Позвонить '+num);a.target='_top';row.className='row';a.href='tel:'+num;
+      row.append(el('span',label),a);li.append(row);
+    });
+    if(i.ats)li.append(el('p','Тип АТС: '+i.ats));
+    if(i.note){const n=el('p'),b=el('b',i.note);n.append(b);li.append(n)}
+    li.append(el('p',i.s));
+    list.append(li);
+  });
+}
+$('q').oninput=$('f').onchange=draw;
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
+.then(d=>{items=d;draw()})
+.catch(()=>{$('list').textContent='Не удалось загрузить список. Обновите страницу.'});
+</script>
+</body>
+</html>
