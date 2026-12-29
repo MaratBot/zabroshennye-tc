@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EegnhbB13xAnH4uvOC4npkKVVP24boXQJqnMRlhk05g='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2lxyPeJQlKWu3+Wzkn5baV970+HjchkaYYK7Xu6gaQk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Номера заброшенных ТЦ и компаний</title>
@@ -39,7 +39,7 @@ li button{padding:2px 8px;font-size:14px}
 <p><a href="https://t.me/Predlozka_zabroshennih_tc_bot?start=add" target="_blank" rel="noopener">Предложить ТЦ</a></p>
 <div class="tools">
 <input id="q" type="search" placeholder="Название, город, номер" aria-label="Поиск">
-<select id="f" aria-label="Тип"><option value="">Все</option><option>ТЦ</option><option>Компания</option></select>
+<select id="f" aria-label="Тип"><option>ТЦ</option><option>Компания</option></select>
 </div>
 <ul id="list" aria-live="polite"></ul>
 </main>
@@ -58,6 +58,7 @@ function draw(){
     const li=el('li');
     if(i.img){const m=el('img');m.src=i.img;m.alt='Фото: '+i.n;li.append(m)}
     li.append(el('b',i.n),el('small',i.t+', '+i.c));
+    if(i.st)li.append(el('p','Статус: '+i.st));
     i.p.forEach(([num,label])=>{
       const row=el('div'),a=el('a','Позвонить '+num);a.target='_top';row.className='row';a.href='tel:'+num;
       row.append(el('span',label),a);li.append(row);
