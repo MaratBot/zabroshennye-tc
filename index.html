@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2lxyPeJQlKWu3+Wzkn5baV970+HjchkaYYK7Xu6gaQk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qs+8hFq5sb1+eDpqTmJZ6U2MbXoOg2VKkwI4ebdzMyA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Номера заброшенных ТЦ и компаний</title>
@@ -30,10 +30,50 @@ a{color:var(--accent);font:700 18px Oswald,sans-serif;text-decoration:none;borde
 .row{align-items:center;margin-top:8px}
 small{color:var(--mut);display:block}
 li button{padding:2px 8px;font-size:14px}
+/* анимации */
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes flicker{0%,19%,23%,62%,66%,100%{opacity:1}21%,64%{opacity:.35}}
+@keyframes ring{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-4deg)}40%,80%{transform:rotate(4deg)}}
+body{transition:background-color .4s,color .4s}
+h1{animation:rise .7s both,flicker 5s 1s infinite}
+.tools{animation:rise .7s .15s both}
+li{animation:rise .6s both;transition:transform .25s}
+li:nth-child(2){animation-delay:.12s}
+li:nth-child(3){animation-delay:.24s}
+li:nth-child(4){animation-delay:.36s}
+li:nth-child(n+5){animation-delay:.48s}
+li:hover{transform:translateX(8px)}
+li img{transition:transform .4s,filter .4s;filter:grayscale(.7)}
+li:hover img{transform:scale(1.02);filter:none}
+a{display:inline-block;transition:background-color .25s,color .25s,transform .1s}
+a:hover{background:var(--accent);color:var(--bg);animation:ring .5s}
+a:active{transform:scale(.95)}
+input,select{transition:box-shadow .2s}
+input:focus,select:focus{outline:none;box-shadow:0 0 0 3px var(--accent)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* новогодняя тема */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.winter li::before,.winter .tools::before{content:'';grid-column:1/-1;display:block;height:20px;margin-bottom:6px;
+background:radial-gradient(ellipse 5px 7px at 12px 11px,#e5362b 90%,transparent) 0 0/96px 20px,
+radial-gradient(ellipse 5px 7px at 36px 13px,#f4a900 90%,transparent) 0 0/96px 20px,
+radial-gradient(ellipse 5px 7px at 60px 11px,#1f9d55 90%,transparent) 0 0/96px 20px,
+radial-gradient(ellipse 5px 7px at 84px 13px,#2f6fed 90%,transparent) 0 0/96px 20px,
+linear-gradient(var(--line),var(--line)) 0 4px/100% 2px no-repeat;animation:blink 1.4s infinite}
+@keyframes blink{50%{filter:brightness(1.7) hue-rotate(90deg)}}
+/* Рождество */
+#xmas{display:none;text-align:center;border:3px double #e9c46a;background:#10244a;color:#f7e3a1;padding:16px;margin-bottom:20px;border-radius:120px 120px 8px 8px}
+#xmas svg{width:220px;max-width:100%}
+#xmas strong{display:block;font:700 28px/1.3 'PT Serif',serif}
+.christmas #xmas{display:block;animation:rise 1s both}
 </style>
 </head>
 <body>
 <main>
+<div id="xmas">
+<svg viewBox="0 0 240 170" role="img" aria-label="Вифлеемская звезда и купола храма"><path fill="#fff4c2" d="M120 2l5 17 13-12-6 17 17-6-12 13 17 5-17 5 12 13-17-6 6 17-13-12-5 17-5-17-13 12 6-17-17 6 12-13-17-5 17-5-12-13 17 6-6-17 13 12z" transform="translate(48 2) scale(.6)"/><g transform="translate(55 140) scale(0.85)" fill="#e9c46a" stroke="#e9c46a"><path d="M0 0C-26 -10-30 -34-12 -48C-4 -54-2 -60 0 -68C2 -60 4 -54 12 -48C30 -34 26 -10 0 0Z"/><path stroke-width="3" d="M0 -68V-104M-6 -97H6M-12 -89H12M-8 -79L8 -73"/><rect x="-16" y="0" width="32" height="26"/></g><g transform="translate(120 140) scale(1.1)" fill="#e9c46a" stroke="#e9c46a"><path d="M0 0C-26 -10-30 -34-12 -48C-4 -54-2 -60 0 -68C2 -60 4 -54 12 -48C30 -34 26 -10 0 0Z"/><path stroke-width="3" d="M0 -68V-104M-6 -97H6M-12 -89H12M-8 -79L8 -73"/><rect x="-16" y="0" width="32" height="26"/></g><g transform="translate(185 140) scale(0.85)" fill="#e9c46a" stroke="#e9c46a"><path d="M0 0C-26 -10-30 -34-12 -48C-4 -54-2 -60 0 -68C2 -60 4 -54 12 -48C30 -34 26 -10 0 0Z"/><path stroke-width="3" d="M0 -68V-104M-6 -97H6M-12 -89H12M-8 -79L8 -73"/><rect x="-16" y="0" width="32" height="26"/></g></svg>
+<strong>С Рождеством Христовым!</strong>
+<span>Христос рождается, славите!</span>
+</div>
 <h1>Номера заброшенных ТЦ и компаний</h1>
 <p>Справочник телефонов мест, которые закрылись. Старый номер могли передать другому человеку, поэтому не беспокойте звонками тех, кто просит не звонить.</p>
 <p><a href="https://t.me/Predlozka_zabroshennih_tc_bot?start=add" target="_blank" rel="noopener">Предложить ТЦ</a></p>
@@ -68,6 +108,35 @@ function draw(){
     li.append(el('p',i.s));
     list.append(li);
   });
+}
+// дата берётся с устройства; для проверки: ?date=2027-01-07
+const test=new URLSearchParams(location.search).get('date');
+const today=test?new Date(test+'T12:00'):new Date();
+const month=today.getMonth()+1,day=today.getDate();
+if(month===1&&day===7)document.body.classList.add('christmas');
+if(month===12||(month===1&&day<=14)){
+  document.body.classList.add('winter');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)snow();
+}
+function snow(){
+  const c=el('canvas');c.id='snow';document.body.append(c);
+  const x=c.getContext('2d');
+  const flakes=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3,v:.0006+Math.random()*.0015}));
+  const size=()=>{c.width=innerWidth;c.height=innerHeight};
+  size();addEventListener('resize',size);
+  let on=true;
+  // касание убирает снег, после перезагрузки он появится снова
+  addEventListener('click',()=>{on=false;c.remove()},{once:true});
+  (function step(t=0){
+    if(!on)return;
+    x.clearRect(0,0,c.width,c.height);
+    x.fillStyle='#fff';x.shadowColor='#4a6a8a';x.shadowBlur=3;
+    for(const f of flakes){
+      f.y=(f.y+f.v)%1;
+      x.beginPath();x.arc(f.x*c.width+Math.sin(t/900+f.r*7)*12,f.y*c.height,f.r,0,7);x.fill();
+    }
+    requestAnimationFrame(step);
+  })();
 }
 $('q').oninput=$('f').onchange=draw;
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
