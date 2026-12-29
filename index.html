@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qs+8hFq5sb1+eDpqTmJZ6U2MbXoOg2VKkwI4ebdzMyA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DpDlHs/3DtV/N5mVEN0LgNk3NuT8gWBgRlboDlstKWE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Номера заброшенных ТЦ и компаний</title>
@@ -53,12 +53,15 @@ input:focus,select:focus{outline:none;box-shadow:0 0 0 3px var(--accent)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* новогодняя тема */
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.winter li::before,.winter .tools::before{content:'';grid-column:1/-1;display:block;height:20px;margin-bottom:6px;
-background:radial-gradient(ellipse 5px 7px at 12px 11px,#e5362b 90%,transparent) 0 0/96px 20px,
-radial-gradient(ellipse 5px 7px at 36px 13px,#f4a900 90%,transparent) 0 0/96px 20px,
-radial-gradient(ellipse 5px 7px at 60px 11px,#1f9d55 90%,transparent) 0 0/96px 20px,
-radial-gradient(ellipse 5px 7px at 84px 13px,#2f6fed 90%,transparent) 0 0/96px 20px,
-linear-gradient(var(--line),var(--line)) 0 4px/100% 2px no-repeat;animation:blink 1.4s infinite}
+.winter li::before,.winter .tools::before,.christmas #xmas::before{content:'';grid-column:1/-1;display:block;height:38px;margin-bottom:6px;
+background:linear-gradient(#fff,#bcd3ea) 0 14px/100% 5px no-repeat,
+radial-gradient(ellipse 26px 11px at 50% 100%,#fff 68%,#bcd3ea 96%,transparent 100%) 0 0/58px 18px repeat-x,
+radial-gradient(ellipse 30px 16px at 50% 100%,#fff 68%,#bcd3ea 96%,transparent 100%) 23px 0/97px 18px repeat-x,
+radial-gradient(ellipse 5px 7px at 12px 11px,#e5362b 90%,transparent) 0 18px/96px 20px repeat-x,
+radial-gradient(ellipse 5px 7px at 36px 13px,#f4a900 90%,transparent) 0 18px/96px 20px repeat-x,
+radial-gradient(ellipse 5px 7px at 60px 11px,#1f9d55 90%,transparent) 0 18px/96px 20px repeat-x,
+radial-gradient(ellipse 5px 7px at 84px 13px,#2f6fed 90%,transparent) 0 18px/96px 20px repeat-x,
+linear-gradient(var(--line),var(--line)) 0 22px/100% 2px no-repeat;animation:blink 1.4s infinite}
 @keyframes blink{50%{filter:brightness(1.7) hue-rotate(90deg)}}
 /* Рождество */
 #xmas{display:none;text-align:center;border:3px double #e9c46a;background:#10244a;color:#f7e3a1;padding:16px;margin-bottom:20px;border-radius:120px 120px 8px 8px}
@@ -124,11 +127,7 @@ function snow(){
   const flakes=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3,v:.0006+Math.random()*.0015}));
   const size=()=>{c.width=innerWidth;c.height=innerHeight};
   size();addEventListener('resize',size);
-  let on=true;
-  // касание убирает снег, после перезагрузки он появится снова
-  addEventListener('click',()=>{on=false;c.remove()},{once:true});
   (function step(t=0){
-    if(!on)return;
     x.clearRect(0,0,c.width,c.height);
     x.fillStyle='#fff';x.shadowColor='#4a6a8a';x.shadowBlur=3;
     for(const f of flakes){
